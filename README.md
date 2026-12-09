@@ -41,9 +41,17 @@ python3 src/sizing.py
 python3 -m pytest tests/ -q
 ```
 
+## Cable check
+`src/cable.py` checks a DC string cable (panels -> inverter) for current
+capacity and voltage drop (3% design limit), using Isc x 1.25 as the
+design current and IEC 60364-5-52 method C ampacities for PVC copper.
+Example (assumed values, not a real install): Isc 14 A, Vmp 400 V,
+15 m run, 4 mm2 cable -> design current 17.5 A, drop 2.26 V (0.56%),
+passes. It is an estimate — confirm against the cable maker's
+datasheet and derate for temperature, grouping and conduit.
+
 ## Status
-Day 12, 23 Nov 2026: city-wise solar yield added — 9 cities, Karachi and
-Quetta need 8 panels for 600 units/month vs 9 in Lahore. Bill engine added
-with EXAMPLE rates only (no real bill was available, so no NEPRA rates are
-claimed) — replace data/tariffs_example.json with verified rates before a
-real bill. Next: cable check + Streamlit UI (Days 18-22).
+Day 20, 1 Dec 2026: cable check added (`src/cable.py` + `tests/test_cable.py`,
+7 new tests, verified locally; existing sizing/billing unchanged).
+Built locally — NOT yet committed or pushed to GitHub; the daily 11:00
+PKT run owns the commit/push. Next: Streamlit UI (Days 18-22).
