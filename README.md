@@ -53,5 +53,5 @@ datasheet and derate for temperature, grouping and conduit.
 ## Status
 Day 20, 1 Dec 2026: cable check added (`src/cable.py` + `tests/test_cable.py`,
 7 new tests, verified locally; existing sizing/billing unchanged).
-Built locally — NOT yet committed or pushed to GitHub; the daily 11:00
-PKT run owns the commit/push. Next: Streamlit UI (Days 18-22).
+Committed and pushed to GitHub on 9 Dec 2026 (14 commits, latest f13ce1e).
+Next: Streamlit UI (Days 18-22).
